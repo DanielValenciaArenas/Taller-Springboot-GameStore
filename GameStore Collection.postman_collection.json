@@ -1,0 +1,340 @@
+{
+  "info": {
+    "_postman_id": "77d56bc9-22e2-4959-a1ac-530afa18ddf4",
+    "name": "GameStore Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52839496",
+    "_collection_link": "https://go.postman.co/collection/52839496-77d56bc9-22e2-4959-a1ac-530afa18ddf4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Desarrolladoras",
+      "item": [
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Capcom\",\r\n  \"sitioWeb\": \"https://www.capcom.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/desarrolladoras",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "desarrolladoras"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/desarrolladoras",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "desarrolladoras"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Videojuego",
+      "item": [
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"titulo\": \"Resident Evil 9: Requiem\",\r\n  \"precio\": 250000,\r\n  \"codigoRegistro\": \"RE9001\",\r\n  \"genero\": \"ACCION\",\r\n  \"desarrolladora\": {\r\n    \"id\": 1\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/videojuegos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "videojuegos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/videojuegos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "videojuegos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ObtenerPorID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/videojuegos/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "videojuegos",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BuscarPorTitulo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/videojuegos/buscar?titulo=resident",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "videojuegos",
+                "buscar"
+              ],
+              "query": [
+                {
+                  "key": "titulo",
+                  "value": "resident"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RangoPrecio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/videojuegos/rango-precio?min=100000&max=300000",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "videojuegos",
+                "rango-precio"
+              ],
+              "query": [
+                {
+                  "key": "min",
+                  "value": "100000"
+                },
+                {
+                  "key": "max",
+                  "value": "300000"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Descuento",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/videojuegos/2/descuento?porcentaje=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "videojuegos",
+                "2",
+                "descuento"
+              ],
+              "query": [
+                {
+                  "key": "porcentaje",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"titulo\": \"Resident Evil 8\",\r\n  \"precio\": 200000,\r\n  \"codigoRegistro\": \"RE9001\",\r\n  \"genero\": \"ACCION\",\r\n  \"desarrolladora\": {\r\n    \"id\": 1\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/videojuegos/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "videojuegos",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/videojuegos/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "videojuegos",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PruebasError",
+      "item": [
+        {
+          "name": "PrecioNegativo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"titulo\": \"Juego Malo\",\r\n  \"precio\": -50,\r\n  \"codigoRegistro\": \"JG1\",\r\n  \"genero\": \"ACCION\",\r\n  \"desarrolladora\": {\r\n    \"id\": 1\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/videojuegos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "videojuegos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dinexistente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\"desarrolladora\": { \"id\": 9999 }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/desarrolladoras",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "desarrolladoras"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
